@@ -1,0 +1,53 @@
+---
+title: "First Steps: Building a Note System"
+date: "2026-02-01"
+summary: "A compact guide to structuring notes with Markdown, code blocks, tables, and math."
+tags: ["notes", "markdown", "setup"]
+visibility: "public"
+allowlist: []
+denylist: []
+---
+
+# First Steps
+
+This note shows the core formatting features used across the site.
+
+## Code
+
+```ts
+type Note = {
+  title: string;
+  tags: string[];
+  updatedAt: string;
+};
+
+export function formatTitle(note: Note) {
+  return `${note.title} (${note.tags.join(", ")})`;
+}
+```
+
+## Math
+
+Inline math like $E = mc^2$ is supported, and block math is too:
+
+$$
+\int_0^1 x^2 dx = \frac{1}{3}
+$$
+
+## Table
+
+| Field | Purpose | Example |
+| --- | --- | --- |
+| title | Headline | "Deep Work" |
+| tags | Topics | ["focus", "writing"] |
+| visibility | Access | public |
+
+## Image
+
+<Figure src="/images/notes/diagram.svg" alt="System diagram" caption="Basic note pipeline" />
+
+## Callout
+
+<Callout title="Design principle">
+Keep the system simple: content, metadata, and a clean rendering pipeline.
+</Callout>

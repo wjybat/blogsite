@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Studio Notes
 
-## Getting Started
+A personal blog and knowledge base built with Next.js App Router, MDX, and LLM-powered tools. It supports Markdown + code + math, and includes stubs for future access control.
 
-First, run the development server:
+## Features
+
+- MDX rendering with math (KaTeX), tables, and code highlighting
+- Image and media components for rich notes
+- LLM endpoints for summaries, semantic search, and Q&A
+- Public-only browsing with future visibility metadata
+
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create an environment file:
+
+```bash
+copy .env.example .env.local
+```
+
+3. Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in the browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notes Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add notes in the content/notes folder. Use frontmatter like:
 
-## Learn More
+```md
+---
+title: "Your Title"
+date: "2026-02-06"
+summary: "Short summary"
+tags: ["tag1", "tag2"]
+visibility: "public"
+allowlist: []
+denylist: []
+---
+```
 
-To learn more about Next.js, take a look at the following resources:
+## LLM API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set these environment variables in .env.local:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- LLM_API_BASE_URL
+- LLM_API_KEY
+- LLM_MODEL
 
-## Deploy on Vercel
+## Cloudflare Pages Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push the repository to your Git provider.
+2. Create a Cloudflare Pages project and connect the repo.
+3. Set the build command to:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run pages:build
+```
+
+4. Set the build output directory to:
+
+```
+.vercel/output/static
+```
+
+5. Add environment variables (LLM_API_BASE_URL, LLM_API_KEY, LLM_MODEL).
+6. Deploy.
+
+## Scripts
+
+- npm run dev
+- npm run build
+- npm run start
+- npm run lint
+- npm run pages:build

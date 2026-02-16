@@ -1,0 +1,39 @@
+---
+title: "RAG Playbook: Retrieval for Better Answers"
+date: "2026-02-05"
+summary: "Practical notes on building retrieval-augmented generation workflows."
+tags: ["rag", "llm", "search"]
+visibility: "public"
+allowlist: []
+denylist: []
+---
+
+# RAG Playbook
+
+This note outlines a lightweight retrieval flow designed for personal knowledge bases.
+
+## Steps
+
+1. Normalize and chunk notes.
+2. Create embeddings and store metadata.
+3. Retrieve candidates, then re-rank.
+4. Answer using retrieved context.
+
+## Pseudocode
+
+```py
+def answer(query, chunks):
+    candidates = retrieve(query, chunks, k=8)
+    ranked = rerank(query, candidates)
+    return generate(query, ranked)
+```
+
+## Checklist
+
+- Use short, stable chunk sizes.
+- Store titles and tags in the index.
+- Cache frequently asked questions.
+
+<Callout title="Future work">
+Add per-user visibility rules before indexing.
+</Callout>
